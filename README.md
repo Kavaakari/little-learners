@@ -1,6 +1,6 @@
 # Little Learners
 
-> **100% Hand-Crafted Architecture — Zero Vibe-Coding.** Designed, structured, and built manually by the author without CSS frameworks or blind copy-paste generation. Every layout, Sass helper, and JavaScript module was written with full understanding of how it works under the hood.
+> **100% Hand-Crafted Architecture - Zero Vibe-Coding.** Designed, structured, and built manually by the author without CSS frameworks or blind copy-paste generation. Every layout, Sass helper, and JavaScript module was written with full understanding of how it works under the hood.
 
 A responsive, 6-page website for a children's educational center.
 
