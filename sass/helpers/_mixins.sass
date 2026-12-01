@@ -1,0 +1,49 @@
+@use 'function' as *
+@use 'media' as *
+
+@mixin flex-center($isInline: false)
+  @if $isInline
+    display: inline-flex
+  @else
+    display: flex
+  justify-content: center
+  align-items: center
+
+@mixin flex-column($gap: rem(16))
+  display: flex
+  flex-direction: column
+  gap: $gap
+
+@mixin fluid-prop($prop, $mob, $lap, $max)
+  #{$prop}: fluid($mob, $lap, 390, 1440)
+
+  @include laptop-up
+    #{$prop}: fluid($lap, $max, 1440, 1920)
+
+@mixin card-padding-asymmetric
+  padding-top: fluid(50, 60, 390, 1440)
+  padding-right: rem(40)
+  padding-bottom: fluid(30, 40, 390, 1440)
+  padding-left: fluid(30, 40, 390, 1440)
+
+  @include laptop-up
+    padding-top: fluid(60, 80, 1440, 1920)
+    padding-bottom: fluid(40, 50, 1440, 1920)
+    padding-inline: fluid(40, 50, 1440, 1920)
+
+@mixin arrow-size
+  width: fluid(20, 24, 390, 1440)
+  
+  @include laptop-up
+    width: fluid(24, 30, 1440, 1920)
+
+@mixin bordered-circle
+  content: ''
+  position: absolute
+  width: rem(24)
+  height: rem(24)
+  border: var(--border)
+  border-radius: 50%
+  background-color: var(--color-white)
+  z-index: 1
+  

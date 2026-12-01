@@ -1,0 +1,95 @@
+@use '../helpers' as *
+
+.structure
+  &__tables
+    @include flex-column(null)
+    @include fluid-prop(row-gap, 40, 60, 80)
+
+  &__card
+    padding: rem(30) rem(30) rem(50)
+    overflow-x: auto 
+
+    @include laptop-up
+      padding: fluid(50, 60, 1440, 1920)
+
+    &::-webkit-scrollbar
+      height: rem(8)
+    
+    &::-webkit-scrollbar-track
+      margin-inline: rem(30)
+      border-radius: var(--border-radius)
+      background-color: var(--color-grey-15)
+
+    &::-webkit-scrollbar-thumb
+      border-radius: var(--border-radius)
+      background-color: var(--color-orange-75)
+
+  &__table
+    width: 100%
+    min-width: rem(1220)
+    table-layout: fixed
+    border-collapse: separate
+    border-spacing: 0
+
+    @include laptop-up
+      min-width: auto
+
+  &__heading,
+  &__cell
+    font-size: fluid(18, 20, 1440, 1920)
+    font-weight: 500
+    text-align: left
+    
+  &__heading
+    padding: fluid(18, 20, 1440, 1920) fluid(30, 34, 1440, 1920)
+    border-block: var(--border)
+    border-left: var(--border)
+    background-color: var(--color-orange-95)
+    color: var(--color-grey-15)
+
+    &:first-child
+      border-top-left-radius: var(--border-radius)
+      border-bottom-left-radius: var(--border-radius)
+      
+    &:last-child
+      border-right: var(--border)
+      border-top-right-radius: var(--border-radius)
+      border-bottom-right-radius: var(--border-radius)
+
+    &--title
+      font-family: var(--second-family)
+      font-size: fluid(24, 30, 1440, 1920)
+      font-weight: 700
+      line-height: 1.3
+      color: var(--color-grey-10)
+
+  &__body
+    &::before
+      content: ''
+      display: block
+      height: rem(30)
+
+  &__cell
+    padding: fluid(24, 30, 1440, 1920) fluid(30, 34, 1440, 1920)
+    border-top: var(--border)
+    border-left: var(--border)
+    background-color: var(--color-orange-99)
+
+    &:last-child
+      border-right: var(--border)
+
+    .structure__row:first-child &
+      &:first-child
+        border-top-left-radius: var(--border-radius)
+
+      &:last-child
+        border-top-right-radius: var(--border-radius)
+
+    .structure__row:last-child &
+      border-bottom: var(--border)
+
+      &:first-child
+        border-bottom-left-radius: var(--border-radius)
+
+      &:last-child
+        border-bottom-right-radius: var(--border-radius)

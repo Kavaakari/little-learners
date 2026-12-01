@@ -1,0 +1,41 @@
+@use '../helpers' as *
+
+.slider-nav
+  display: flex
+  justify-content: center
+  column-gap: rem(20)
+
+  &--sides
+    @include laptop-up
+      position: absolute
+      inset-inline: 0
+      top: 50%
+      z-index: 2
+      justify-content: space-between
+      transform: translateY(-50%)
+      pointer-events: none
+  
+  &__btn
+    flex-shrink: 0
+    border: var(--border)
+    border-radius: rem(8)
+    padding: fluid(12, 14, 1440, 1920)
+    background-color: var(--color-white)
+    pointer-events: auto
+
+    transition: background-color .3s ease, transform .3s ease, opacity .3s ease
+
+    &:not(:disabled)
+      @include hover
+        background-color: var(--color-orange-90)
+        transform: scale(1.05)
+
+    &:disabled
+      cursor: default
+      opacity: .4
+
+  &__arrow
+    @include arrow-size
+
+    &--rotated
+      transform: rotate(180deg)

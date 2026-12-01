@@ -1,0 +1,34 @@
+@use '../helpers' as *
+
+.awards
+  &__body
+    display: flex
+    flex-direction: column
+    @include fluid-prop(row-gap, 30, 40, 50)
+
+  &__swiper
+    margin-inline: 0
+    min-width: 0
+    padding: rem(38) rem(8) rem(8) 0
+
+  &__item
+    position: relative
+    @include flex-column(fluid(16, 20, 1440, 1920))
+    height: auto
+    @include card-padding-asymmetric
+
+  &__description
+    color: var(--color-grey-30)
+
+  &__footer
+    display: flex
+    justify-content: space-between
+    align-items: center
+    column-gap: rem(50)
+
+  &__count
+    font-family: var(--second-family)
+    font-size: fluid(18, 22, 1440, 1920)
+    font-weight: 700
+    line-height: 1.3
+    color: var(--color-grey-10)

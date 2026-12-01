@@ -1,0 +1,121 @@
+@use '../helpers' as *
+
+.header
+  padding-top: fluid(40, 18, 1440, 1920)
+  @include fluid-prop(padding-bottom, 50, 60, 80)
+
+  &--page
+    padding-bottom: fluid(40, 60, 1440, 1920)
+    @include fluid-prop(padding-top, 40, 16, 18)
+
+  &__container
+    padding-inline: fluid(16, 50, 1440, 1920)
+
+  &__body
+    position: relative
+    display: flex
+    flex-direction: row
+    justify-content: space-between
+    margin-top: rem(14)
+
+    border: var(--border)
+    border-radius: var(--border-radius-sm)
+
+    @include laptop-up
+      --border-radius-sm: var(--border-radius-md)
+
+  &__logo
+    align-items: center
+    column-gap: rem(10)
+    padding: fluid(16, 20, 1440, 1920) fluid(20, 24, 1440, 1920)
+    border-right: var(--border)
+    color: var(--color-grey-15)
+    background-color: var(--color-orange-65) 
+    border-radius: calc( var(--border-radius-sm) - 2px ) 0 0 calc( var(--border-radius-sm) - 2px )
+    transition: background-color .2s ease
+
+    @include hover
+      background-color: var(--color-orange-90)
+
+  &__icon
+    @include fluid-prop(width, 30, 34, 40)
+
+  &__menu
+    display: flex
+
+    @include tablet-down
+      display: block
+      position: absolute
+      top: calc( 100% + rem(12) )
+      left: 0
+      right: 0
+      z-index: 3
+
+      opacity: 0
+      visibility: hidden
+      pointer-events: none
+      transform: translateY(rem(-10))
+      transition: opacity .3s ease, visibility .3s ease, transform .3s ease
+
+      background-color: var(--color-orange-97)
+      border: var(--border)
+      border-radius: var(--border-radius-sm)
+
+      .header__body:has(.burger[aria-expanded="true"]) &
+        opacity: 1
+        visibility: visible
+        pointer-events: auto
+        transform: translateY(0)
+
+  &__list
+    display: flex
+
+    @include tablet-down
+      flex-direction: column
+
+  &__item
+    display: flex
+    border-left: var(--border)
+
+    @include tablet-down
+      border-left: none
+
+      &:not(:first-child)
+        border-top: var(--border)
+
+  &__item:first-child &__link
+    @include tablet-down
+      border-radius: calc(var(--border-radius-sm) - 2px) calc(var(--border-radius-sm) - 2px) 0 0      
+
+  &__item:last-child &__link
+    border-radius: 0 calc( var(--border-radius-sm) - 2px ) calc( var(--border-radius-sm) - 2px ) 0
+
+    @include tablet-down
+      border-radius: 0 0 calc( var(--border-radius-sm) - 2px ) calc( var(--border-radius-sm) - 2px )
+
+  &__link
+    align-items: center
+    padding-block: fluid(16, 20, 1440, 1920)
+    padding-inline: fluid(16, 30, 1024, 1440)
+    color: var(--color-grey-15)
+
+    transition: background-color .2s ease
+
+    @include laptop-up
+      padding-inline: fluid(30, 34, 1440, 1920)
+
+    @include tablet-down
+      width: 100%
+
+    &:not(&--accent)
+      @include hover
+        background-color: var(--color-orange-90)
+
+    &:not(&--accent)[aria-current="page"]
+      background-color: var(--color-orange-90)
+
+    &--accent
+      background-color: var(--color-orange-75)
+
+      @include hover
+        background-color: var(--color-orange-65)

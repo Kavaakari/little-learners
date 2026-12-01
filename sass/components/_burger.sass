@@ -1,0 +1,59 @@
+@use '../helpers' as *
+
+.burger
+  display: flex
+  justify-content: center
+  align-items: center
+  padding: rem(16) rem(30)
+
+  border: none
+  border-left: var(--border)
+  border-radius: 0 calc( var(--border-radius-sm) - 2px ) calc( var(--border-radius-sm) - 2px ) 0
+  background-color: var(--color-orange-90)
+  transition: background-color .3s ease
+
+  @include hover
+    background-color: var(--color-orange-80)
+
+  &[aria-expanded="true"]
+    .burger__line
+      background-color: transparent
+      
+      &::before
+        top: 0
+        transform: rotate(-45deg)
+
+      &::after
+        bottom: 0
+        transform: rotate(45deg)
+        width: rem(21)
+
+  @include tablet-up
+    display: none
+
+  &__line
+    position: relative
+    width: rem(21)
+    height: rem(2)
+    border-radius: rem(2)
+    background-color: var(--color-grey-15)
+    transition: background-color .3s ease
+
+    &::before,
+    &::after
+      content: ''
+      position: absolute
+      right: 0
+      width: rem(21)
+      height: rem(2)
+      background-color: var(--color-grey-15)
+      border-radius: rem(2)
+      transition: top 0.3s ease, bottom 0.3s ease, width 0.3s ease, transform 0.3s ease
+
+    &::before
+      top: -7px
+
+    &::after
+      bottom: -7px
+      width: rem(12)
+      

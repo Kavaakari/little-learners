@@ -1,0 +1,26 @@
+@use '../helpers' as *
+
+.modal
+  border: none
+  background-color: transparent
+
+  &::backdrop
+    backdrop-filter: blur(4px)
+
+  &__body
+    @include flex-column(rem(32))
+    @include fluid-prop(padding, 40, 50, 60)
+
+  &__close
+    font-weight: 600
+    padding: rem(12) rem(28)
+    border: var(--border)
+    border-radius: var(--border-radius-md)
+    box-shadow: var(--shadow)
+    background-color: var(--color-orange-90)
+    transition: background-color .3s ease
+
+    @include hover
+      background-color: var(--color-orange-70)
+
+    @include fluid-prop(font-size, 16, 22, 24)

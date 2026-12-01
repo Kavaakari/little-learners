@@ -1,0 +1,158 @@
+@use '../helpers' as *
+
+.footer
+  @include fluid-prop(padding-bottom, 20, 40, 50)
+
+  &__container
+    padding-inline: fluid(16, 50, 1440, 1920)
+
+  &__body
+    padding: fluid(60, 80, 390, 1440) fluid(30, 80, 390, 1440) fluid(30, 40, 1440, 1920)
+
+    @include laptop-up
+      padding: fluid(80, 100, 1440, 1920) fluid(80, 113, 1440, 1920) rem(40)
+
+  &__header
+    display: flex
+    flex-direction: column
+    align-items: center
+    text-align: center
+    row-gap: fluid(16, 20, 1440, 1920)
+
+    @include tablet-up
+      align-items: start
+      text-align: left
+
+  &__logo
+    align-items: center
+    column-gap: rem(10)
+    color: var(--color-grey-15)
+    transition: transform .3s ease
+
+    @include hover
+      transform: scale(1.05)
+
+  &__icon
+    width: fluid(40, 50, 1440, 1920)
+
+  &__description
+    color: var(--color-grey-30)
+
+  &__main
+    @include flex-column(null)
+    gap: fluid(40, 50, 1440, 1920) rem(80)
+    @include fluid-prop(margin-bottom, 30, 40, 50)
+
+    @include tablet-up
+      flex-direction: row
+
+  &__info
+    @include flex-column(fluid(40, 50, 1440, 1920))
+
+    @include laptop-up
+      max-width: fluid(393, 519, 1440, 1920)
+
+  &__contacts
+    @include flex-column(fluid(20, 24, 1440, 1920))
+    align-items: flex-start
+
+  &__contact
+    display: flex
+    align-items: center
+    column-gap: fluid(8, 10, 1440, 1920)
+    color: var(--color-grey-15)
+
+    &[href]
+      transform-origin: left center
+      transition: transform .2s ease, color .2s ease
+
+      @include hover
+        transform: scale(1.02)
+        color: var(--color-orange-70)
+
+  &__menu
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    grid-template-rows: repeat(2, auto) 
+    grid-auto-flow: column
+    gap: rem(50) rem(30)
+
+    @include tablet-up
+      grid-template-columns: repeat(4, 1fr)
+      grid-template-rows: none
+      grid-auto-flow: auto
+      gap: 0 rem(20)
+
+  &__list
+    @include flex-column(rem(14))
+
+  &__title
+    font-size: fluid(16, 20, 1440, 1920)
+    color: var(--color-grey-15)
+    margin-bottom: rem(6)
+
+  &__link
+    color: inherit
+    padding-block: rem(6)
+    transition: transform .2s ease, color .2s ease
+
+    @include hover
+      transform: scale(1.02)
+      color: var(--color-orange-70)
+
+  &__bottom
+    --indent: #{fluid(16, 20, 390, 1440)}
+
+    display: flex
+    flex-direction: column
+    row-gap: rem(20)
+
+    border-block: var(--border)
+    padding-block: var(--indent)
+    margin-bottom: var(--indent)
+
+    @include tablet-s-up
+      flex-direction: row
+      justify-content: space-between
+
+    @include laptop-up
+      --indent: #{fluid(20, 30, 1440, 1920)}
+
+  &__policies
+    display: flex
+    align-items: center
+    justify-content: center
+    @include fluid-prop(column-gap, 6, 10, 16)
+
+  &__policy
+    & + &
+      border-left: var(--border)
+      @include fluid-prop(padding-left, 6, 10, 16)
+
+  &__term,
+  &__copyright
+    @include fluid-prop(font-size, 13, 16, 18)
+
+  &__term
+    border: none
+    background-color: transparent
+    color: inherit
+    transition: transform .2s ease, color .2s ease
+
+    @include hover
+      transform: scale(1.02)
+      color: var(--color-orange-70)
+
+  &__socials
+    display: flex
+    justify-content: center
+    column-gap: fluid(10, 14, 1440, 1920)
+
+  &__button
+    border-radius: var(--border-radius-sm)
+    .badge__icon
+      width: fluid(20, 24, 1440, 1920)
+
+  &__copyright
+    text-align: center
+    color: var(--color-grey-40)

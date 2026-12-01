@@ -1,0 +1,39 @@
+@use 'helpers' as *
+@use 'variables' as *
+
+.container
+  width: 100%
+  max-width: rem($container-width + $container-padding-max * 2)
+  margin-inline: auto
+  padding-inline: var(--container-padding-x)
+
+.visually-hidden
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  margin: -1px !important
+  border: 0 !important
+  padding: 0 !important
+  white-space: nowrap !important
+  clip-path: inset(100%) !important
+  clip: rect(0 0 0 0) !important
+  overflow: hidden !important
+
+.card
+  border: var(--border)
+  border-radius: var(--border-radius)
+  box-shadow: var(--shadow)
+  background-color: var(--color-white)
+
+.section-padding
+  @include fluid-prop(padding-bottom, 80, 150, 200)
+
+@media (prefers-reduced-motion: no-preference)
+  [data-reveal]
+    opacity: 0
+    transform: translateY(rem(30))
+    transition: opacity .6s ease, transform .6s ease
+
+  [data-reveal].is-visible
+    opacity: 1
+    transform: translateY(0)

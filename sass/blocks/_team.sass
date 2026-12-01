@@ -1,0 +1,58 @@
+@use '../helpers' as *
+
+.team
+  &__list
+    display: grid
+    gap: fluid(40, 50, 1440, 1920)
+
+    @include tablet-up
+      grid-template-columns: repeat(2, 1fr)
+
+
+  &__item
+    @include flex-column(null)
+    row-gap: fluid(24, 30, 1440, 1920)
+    @include fluid-prop(padding, 30, 40, 50)
+
+  &__header
+    display: flex
+    align-items: center
+    justify-content: space-between
+    @include fluid-prop(column-gap, 10, 16, 20)
+  
+  &__person
+    display: flex
+    align-items: center
+    @include fluid-prop(column-gap, 10, 12, 16)
+
+  &__image
+    flex-shrink: 0
+
+    border: var(--border)
+    background-color: var(--color-orange-97)
+    @include fluid-prop(border-radius, 6, 8, 12)
+    @include fluid-prop(width, 60, 80, 100)
+
+  &__name
+    font-weight: 800
+    line-height: 1.5
+    color: var(--color-grey-20)
+    @include fluid-prop(font-size, 20, 24, 30)
+
+  &__mail
+    flex-shrink: 0
+
+  &__icon
+    width: fluid(20, 24, 1440, 1920)
+
+  &__content
+    @include flex-column(null)
+    border: var(--border)
+    border-radius: var(--border-radius)
+    background-color: var(--color-orange-97)
+    @include fluid-prop(row-gap, 12, 16, 20)
+    @include fluid-prop(padding, 20, 24, 30)
+
+  &__title
+    font-weight: 600
+    font-size: fluid(20, 24, 1440, 1920)

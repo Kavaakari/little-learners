@@ -1,0 +1,18 @@
+@use '../helpers' as *
+
+.section-header
+  @include flex-center
+  flex-direction: column
+  text-align: center
+
+  @include fluid-prop(row-gap, 10, 15, 20)
+  @include fluid-prop(margin-bottom, 50, 80, 100)
+
+  &__eyebrow
+    border: 2px solid var(--color-black)
+    border-radius: rem(6)
+    padding: rem(8) rem(14)
+    background-color: var(--color-white)
+
+  &__description
+    max-width: fluid(880, 992, 1440, 1920)

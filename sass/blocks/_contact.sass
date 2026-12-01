@@ -1,0 +1,101 @@
+@use '../helpers' as *
+
+.contact
+  &__form
+    position: relative
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    padding: fluid(80, 100, 390, 1440) fluid(30, 80, 390, 1440)
+    @include fluid-prop(gap, 30, 40, 50)
+
+    @include tablet-up
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    @include laptop-up
+      padding: fluid(100, 120, 1440, 1920) fluid(80, 100, 1440, 1920)
+
+  &__list
+    display: flex
+    column-gap: rem(20)
+    position: absolute
+    top: 0
+    left: 50%
+    transform: translate(-50%, -50%)
+    width: max-content
+
+  &__link
+    padding-block: fluid(16, 20, 1440, 1920)
+    padding-inline: fluid(24, 50, 390, 1440)
+    border: var(--border)
+    border-radius: var(--border-radius-sm)
+    background-color: var(--color-orange-90)
+    transition: background-color .3s ease
+
+    @include hover
+      background-color: var(--color-orange-70)
+
+    @include laptop-up
+      padding-inline: fluid(50, 60, 1440, 1920)
+
+  &__icon
+    width: fluid(24, 34, 1440, 1920)
+
+  &__field
+    @include flex-column(null)
+    @include fluid-prop(row-gap, 10, 14, 20)
+
+  &__label
+    font-size: fluid(20, 22, 1440, 1920)
+    color: var(--color-grey-35)
+
+  &__input,
+  &__select,
+  &__textarea
+    border: var(--border)
+    border-radius: var(--border-radius-sm)
+    background-color: var(--color-orange-99)
+
+    &::placeholder
+      color: var(--color-grey-35)
+
+    &:focus-visible
+      outline: none
+      border-color: var(--color-orange-65)
+
+    @include fluid-prop(padding, 20, 24, 30)
+
+  &__select
+    appearance: none
+    background-image: url('../../image/icons/down-arrow.svg')
+    background-repeat: no-repeat
+    background-position: right rem(24) center
+    padding-right: rem(56)
+
+    &:invalid
+      color: var(--color-grey-35)
+
+  &__textarea
+    resize: vertical
+
+  &__field--full,
+  &__button
+    grid-column: 1 / -1
+    
+  &__button
+    padding-block: fluid(16, 24, 390, 1440)
+    padding-inline: rem(34)
+    border: var(--border)
+    border-radius: var(--border-radius-md)
+    background-color: var(--color-orange-75)
+    transition: background-color .3s ease
+
+    &:disabled
+      color: inherit
+      cursor: not-allowed
+
+    &:not(:disabled)
+      @include hover
+        background-color: var(--color-orange-65)
+
+    @include laptop-up
+      padding-block: fluid(24, 34, 1440, 1920)

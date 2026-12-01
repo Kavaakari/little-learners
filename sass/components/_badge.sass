@@ -1,0 +1,36 @@
+@use '../helpers' as *
+
+.badge
+  display: inline-flex
+  flex-shrink: 0
+  border: var(--border)
+  border-radius: var(--border-radius-md)
+  padding: fluid(14, 18, 1440, 1920)
+  background-color: var(--color-orange-90)
+
+  &:is(a, button)
+    transition: background-color .3s ease, transform .3s ease
+
+    @include hover
+      background-color: var(--color-orange-80)
+      transform: translateY(rem(-2))
+
+  &--floating
+    position: absolute
+    top: 0
+    left: rem(24)
+    transform: translateY(-50%)
+
+    @include desktop-up
+      left: rem(40)
+
+  &__icon
+    width: fluid(24, 34, 1440, 1920)
+
+  &--compact
+    padding: fluid(6, 8, 1440, 1920)
+    border-radius: var(--border-radius-sm)
+    background-color: var(--color-orange-97)
+
+    .badge__icon
+      width: fluid(20, 24, 1440, 1920)

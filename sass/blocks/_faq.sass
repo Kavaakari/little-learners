@@ -1,0 +1,105 @@
+@use '../helpers' as *
+
+.faq
+  &__wrapper
+    display: grid
+    align-items: start
+    @include fluid-prop(row-gap, 20, 24, 30)
+
+    @include laptop-up
+      grid-template-columns: repeat(2, 1fr)
+      column-gap: fluid(40, 50, 1440, 1920)
+
+  &__item
+    interpolate-size: allow-keywords
+    border: var(--border)
+    border-radius: var(--border-radius)
+    padding: fluid(20, 24, 390, 1440) fluid(24, 30, 390, 1440)
+    background-color: var(--color-orange-95)
+    transition: background-color .3s ease
+
+    &::details-content
+      height: 0
+      overflow: clip
+      transition: height .3s ease, content-visibility .3s ease allow-discrete
+
+    &[open]
+      background-color: var(--color-white)
+
+      &::details-content
+        height: auto
+
+      .faq__summary
+        padding-bottom: rem(24)
+
+        &::after
+          opacity: 1
+          transform: scaleX(1) 
+
+      .faq__icon::after
+        transform: translate(-50%, -50%) rotate(90deg)
+
+    @include laptop-up
+      padding: fluid(24, 34, 1440, 1920) fluid(30, 40, 1440, 1920)
+
+  &__summary
+    position: relative
+    display: flex
+    justify-content: space-between
+    align-items: center
+    column-gap: rem(10)
+    list-style: none
+    cursor: pointer
+    transition: padding-bottom .3s ease
+
+    &::after
+      content: ''
+      position: absolute
+      right: 0
+      bottom: 0
+      left: 0
+      height: rem(2)
+      background-color: var(--color-grey-15)
+      opacity: 0
+      transform: scaleX(0)
+      transform-origin: left
+      transition: opacity 0.3s ease, transform 0.3s ease
+
+    &::-webkit-details-marker
+      display: none
+
+  &__question
+    font-weight: 600
+    font-size: fluid(18, 22, 1440, 1920)
+    line-height: 1.5
+    color: var(--color-grey-15)
+
+  &__icon
+    position: relative
+    border: var(--border)
+    border-radius: rem(6)
+    width: fluid(32, 40, 1440, 1920)
+    height: fluid(32, 40, 1440, 1920)
+    flex-shrink: 0
+    background-color: var(--color-orange-97)
+
+    &::before,
+    &::after
+      content: ''
+      position: absolute
+      top: 50%
+      left: 50%
+      background-color: var(--color-grey-15)
+      transform: translate(-50%, -50%)
+      transition: transform .3s ease
+
+    &::before
+      width: 50%
+      height: rem(2)
+    
+    &::after
+      width: rem(2)
+      height: 50%
+  
+  &__content
+    padding-top: rem(24)

@@ -1,0 +1,23 @@
+@use '../helpers' as *
+
+.mission
+  &__cards
+    display: grid
+    @include fluid-prop(gap, 30, 40, 60)
+
+    @include tablet-up
+      grid-template-columns: repeat(2, 1fr) 
+
+  &__card
+    @include flex-column(null)
+    @include fluid-prop(padding, 40, 50, 60)
+    @include fluid-prop(gap, 40, 50, 60)
+
+  &__header
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+  &__title
+    @include fluid-prop(font-size, 30, 38, 48)
+  

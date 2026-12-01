@@ -1,0 +1,80 @@
+@use '../helpers' as *
+
+.media-cards
+  &__list
+    display: grid
+    grid-template-columns: minmax(0, rem(400))
+    justify-content: center
+    gap: fluid(40, 50, 1440, 1920)
+
+    @include tablet-up
+      grid-template-columns: repeat(2, 1fr)
+
+    @include laptop-up
+      grid-template-columns: repeat(3, 1fr)
+
+  &__item
+    --stripe-offset: calc(100% - #{rem(93)} + 1px)
+    position: relative
+    overflow: hidden
+    padding: var(--card-padding)
+    @include fluid-prop(--card-padding, 30, 40, 50)
+
+    &:nth-child(even)
+      --stripe-top: var(--stripe-offset)
+
+    @include laptop-up
+      &:nth-child(even)
+        --stripe-top: initial
+
+      &:nth-child(3n + 2)
+        --stripe-top: var(--stripe-offset)
+
+  &__media
+    position: relative
+    margin-bottom: var(--card-padding)
+
+    &::before
+      content: ''
+      position: absolute
+      top: calc( var(--card-padding) * -1 )
+      bottom: calc( var(--tab-offset) * -1 )
+      left: 50%
+      translate: -50% 0
+      border: var(--border)
+      border-top: none
+      border-bottom-left-radius: var(--border-radius)
+      border-bottom-right-radius: var(--border-radius)
+      background-color: var(--color-orange-95)
+      z-index: 0
+      @include fluid-prop(--tab-offset, 16, 22, 30)
+      @include fluid-prop(width, 93, 103, 125)
+
+    &--horizontal
+      &::before
+        top: var(--stripe-top, 35%)
+        left: calc( var(--card-padding) * -1 )
+        right: calc( var(--card-padding) * -1 )
+        translate: 0 0
+        bottom: auto
+        width: auto
+        height: rem(93)
+        border-block: var(--border)
+        border-inline: none
+        border-radius: 0
+
+  &__image
+    position: relative
+    z-index: 1
+    width: 100%
+    border: var(--border)
+    border-radius: var(--border-radius)
+
+  &__content
+    @include flex-column(null)
+    align-items: center
+    text-align: center
+    @include fluid-prop(row-gap, 10, 14, 20)
+
+  &__description
+    color: var(--color-grey-30)

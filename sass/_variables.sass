@@ -1,0 +1,46 @@
+@use 'helpers' as *
+
+$container-width: 1600
+$container-padding-max: 160
+$container-padding-min: 16
+
+:root
+  --font-family: 'Outfit', sans-serif
+  --second-family: 'Raleway', sans-serif
+  --third-family: 'Inter', sans-serif
+
+  --color-white: #FFFFFF
+  --color-black: #000000
+
+  --color-orange-65: #FF8D4C
+  --color-orange-70: #FF9E66
+  --color-orange-75: #FFAE80
+  --color-orange-80: #FFBE99
+  --color-orange-90: #FFDECC
+  --color-orange-95: #FFEFE5
+  --color-orange-97: #FFF5F0
+  --color-orange-99: #FFFCFA
+
+  --color-grey-10: #191919
+  --color-grey-15: #262626
+  --color-grey-20: #333333
+  --color-grey-30: #4C4C4D
+  --color-grey-35: #59595A
+  --color-grey-40: #656567
+  --color-grey-60: #98989A
+  --color-grey-70: #B3B3B3
+
+
+  --border: 2px solid var(--color-grey-15)
+  --border-radius: #{fluid(10, 12, 1440, 1920)}
+  --border-radius-md: #{fluid(8, 12, 1440, 1920)} 
+  --border-radius-sm: #{fluid(6, 8, 390, 1440)} 
+  --shadow: 4px 4px 0 1px #1e1e1e
+
+  @include tablet-up
+    --shadow: 4px 4px 0 2px #1e1e1e
+
+  @include desktop-up
+    --shadow: 6px 6px 0 2px #1e1e1e
+
+  --container-padding-x: #{fluid($container-padding-min, $container-padding-max)}

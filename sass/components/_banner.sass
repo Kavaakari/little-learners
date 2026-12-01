@@ -1,0 +1,95 @@
+@use '../helpers' as *
+
+.banner
+  position: relative
+  overflow: hidden
+
+  border: var(--border)
+  border-radius: fluid(6, 8, 1440, 1920)
+  background-color: var(--color-orange-90)
+
+  &::before,
+  &::after
+    position: absolute
+    content: ''
+    top: 0
+    height: 100%
+    background-image: url(../../image/decoration/abstract-shapes.svg)
+    background-repeat: no-repeat
+    background-size: 100% auto
+    background-position-y: 70%
+
+    @include fluid-prop(width, 50, 180, 220)
+
+    @include desktop-up
+      background-position-y: 80%
+
+  &::before
+    left: 0
+
+  &::after
+    right: 0
+    transform: scaleX(-1)
+
+  &__sphere
+    position: absolute
+    height: auto
+    pointer-events: none
+
+    z-index: 2
+
+    &--left
+      top: 0
+      left: 0
+      transform: translateY(-38%)
+
+      @include fluid-prop(width, 37, 50, 73)
+
+      @include laptop-up
+        left: 23%
+        transform: translateY(-55%)
+
+      @include desktop-up
+        left: 30%
+        transform: translateY(-40%)
+
+    &--right
+      bottom: 0
+      right: -1%
+      width: fluid(32, 40, 1440, 1920)
+      transform: translateY(40%)
+
+      @include laptop-up
+        right: 23%
+        transform: translateY(60%)
+      
+      @include desktop-up
+        right: 30%
+        transform: translateY(30%)
+
+  &__link
+    position: relative
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 100%
+    column-gap: fluid(10, 14, 1440, 1920)
+    padding: fluid(12, 14, 1440, 1920) rem(12)
+    color: var(--color-grey-15)
+    border-radius: inherit
+
+    z-index: 2
+
+    @include fluid-prop(font-size, 12, 16, 20)
+
+    &:focus-visible
+      outline-offset: rem(-4)
+
+    @include hover
+      .banner__icon
+        transform: translateX(8px)
+
+  &__icon
+    @include arrow-size
+    
+    transition: transform .3s ease

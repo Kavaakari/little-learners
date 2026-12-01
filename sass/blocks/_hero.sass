@@ -1,0 +1,115 @@
+@use '../helpers' as *
+
+.hero
+  &__container
+    display: grid
+    row-gap: rem(40)
+
+    @include tablet-s-up
+      grid-template-columns: repeat(2, 1fr)
+      align-items: center
+      column-gap: rem(40)
+    
+    @include laptop-up
+      column-gap: fluid(50, 60, 1440, 1920)
+
+  &__content
+    @include flex-column(rem(40))
+
+    @include tablet-s-up
+      display: contents
+    
+    @include laptop-up
+      display: flex
+      gap: fluid(50, 60, 1440, 1920)
+
+  &__image
+    margin-inline: auto
+
+    @include tablet-s-down
+      width: 100%
+      max-width: rem(360)
+
+  &__body
+    @include flex-center
+    flex-direction: column
+    text-align: center
+
+    @include tablet-s-up
+      align-items: start
+      text-align: left
+
+  &__eyebrow
+    font-size: fluid(16, 18, 1024, 1440)
+    border-bottom: var(--border)
+    width: fit-content
+    padding-bottom: rem(6)
+    margin-bottom: rem(10)
+    color: var(--color-grey-15)
+
+    @include tablet-up
+      margin-bottom: 0
+
+    @include laptop-up
+      font-size: fluid(18, 22, 1440, 1920)
+
+  &__title
+    font-weight: 800
+    font-size: fluid(30, 40, 1024, 1440)
+    color: var(--color-grey-10)
+    @include fluid-prop(margin-bottom, 18, 20, 30)
+
+    @include laptop-up
+      font-size: fluid(40, 54, 1440, 1920)
+
+    &-accent
+      color: var(--color-orange-65)
+
+  &__stats
+    border: var(--border)
+    border-radius: var(--border-radius)
+    padding: rem(40)
+
+    box-shadow: 4px 4px 0 1px var(--color-orange-80)
+    background-color: var(--color-orange-95)
+    color: var(--color-grey-15)
+
+    @include tablet-s-down
+      width: 100%
+      max-width: rem(360)
+      margin-inline: auto
+
+    @include tablet-s-up
+      grid-column: 1 / -1
+      justify-self: center
+      display: flex
+      column-gap: rem(10)
+      padding: rem(20) rem(40)
+
+    @include laptop-up
+      padding: fluid(20, 24, 1440, 1920) fluid(40, 54, 1440, 1920)
+      column-gap: rem(15)
+      box-shadow: 6px 6px 0 1px var(--color-orange-80)
+
+    @include desktop-up
+      box-shadow: 8px 8px 0 1px var(--color-orange-80)
+
+    &-item
+      display: flex
+      flex-direction: column-reverse
+      align-items: center
+
+      @include tablet-s-down
+        &:not(:first-child)
+          padding-top: rem(20)
+        
+        &:not(:last-child)
+          border-bottom: var(--border) 
+          padding-bottom: rem(20)
+      
+      @include tablet-s-up
+        align-items: start
+
+    &-value
+      font-weight: 800
+      font-size: fluid(34, 44, 1440, 1920)

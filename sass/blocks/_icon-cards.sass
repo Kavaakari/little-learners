@@ -1,0 +1,21 @@
+@use '../helpers' as *
+
+.icon-cards
+  &__list
+    display: grid
+    padding-top: rem(28)
+    row-gap: rem(68)
+
+    @include tablet-s-up
+      grid-template-columns: repeat(2, 1fr)
+      column-gap: rem(40)
+
+    @include laptop-up
+      grid-template-columns: repeat(3, 1fr)
+      padding-top: fluid(28, 35, 1440, 1920)
+      row-gap: fluid(68, 85, 1440, 1920)
+  
+  &__item
+    position: relative
+    @include card-padding-asymmetric
+    @include flex-column(fluid(16, 20, 1440, 1920))

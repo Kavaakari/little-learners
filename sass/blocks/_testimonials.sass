@@ -1,0 +1,54 @@
+@use '../helpers' as *
+
+.testimonials
+  &__body
+    display: flex
+    flex-direction: column
+    row-gap: rem(20)
+
+    @include laptop-up
+      position: relative
+
+  &__swiper
+    margin-inline: 0
+    min-width: 0
+    padding: 0 rem(8) rem(8) 0
+    
+    @include laptop-up
+      margin-inline: fluid(98, 112, 1440, 1920)
+
+  &__item
+    @include flex-column(null)
+    height: auto
+    @include fluid-prop(padding, 30, 40, 50)
+    @include fluid-prop(gap, 20, 24, 30)
+
+  &__author
+    display: flex
+    flex-direction: column
+    align-items: center
+    row-gap: fluid(10, 12, 1440, 1920)
+
+  &__avatar
+    border: 1px solid var(--color-grey-20)
+    border-radius: 50%
+    padding: fluid(8, 10, 1440, 1920)
+    background-color: var(--color-orange-97)
+    width: fluid(50, 60, 1440, 1920)
+    height: fluid(50, 60, 1440, 1920)
+
+  &__name
+    font-weight: 600
+    font-size: fluid(20, 24, 1440, 1920)
+
+  &__rating
+    display: flex
+    justify-content: center
+    column-gap: rem(4)
+
+  &__star
+    width: fluid(16, 20, 1440, 1920)
+    height: fluid(16, 20, 1440, 1920)
+
+  &__description
+    text-align: center
